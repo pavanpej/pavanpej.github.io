@@ -133,6 +133,7 @@ function totalYOE(): string {
                   : "border-subtext-gray/50 text-subtext-gray hover:text-white hover:border-subtext-gray/70",
               ]}
               data-filter={filter}
+              aria-pressed={filter === "all" ? "true" : "false"}
             >
               {filter === "all"
                 ? "all"

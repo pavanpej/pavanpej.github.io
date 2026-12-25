@@ -13,6 +13,7 @@
     const filter = pill.getAttribute("data-filter")
     pills.forEach(p => {
       const f = p.getAttribute("data-filter")
+      p.setAttribute("aria-pressed", String(f === filter))
       if (f === filter) {
         p.classList.remove("border-subtext-gray/50", "text-subtext-gray")
         p.classList.add("border-minion-yellow", "text-minion-yellow")

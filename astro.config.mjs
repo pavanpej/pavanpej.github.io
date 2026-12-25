@@ -51,5 +51,6 @@ export default defineConfig({
       devSourcemap: false
     }
   },
-  trailingSlash: 'never'
+  // GitHub Pages redirects /page to /page/, so canonical and sitemap URLs keep the slash.
+  trailingSlash: 'ignore'
 });

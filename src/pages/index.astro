@@ -8,7 +8,7 @@ import Link from "../components/Link.astro"
   <section class="my-12" id="greeting" aria-label="greeting section">
     <h2 class="text-minion-yellow text-3xl font-bold mb-2">
       Hi, I'm Pavan Rao.{" "}
-      <span role="img" aria-label="jsx-a11y/accessible-emoji"> 👋 </span>
+      <span role="img" aria-label="waving hand"> 👋 </span>
     </h2>
   </section>
   <section class="my-12" id="whoami" aria-label="whoami section">
@@ -53,10 +53,10 @@ import Link from "../components/Link.astro"
     <p>Other content from yours truly :</p>
     <ul>
       <li>
-        <Link href="/experiences" arrow> experiences </Link>
+        <Link href="/experiences/" arrow> experiences </Link>
       </li>
       <li>
-        <Link href="/music" arrow> my playlist </Link>
+        <Link href="/music/" arrow> my playlist </Link>
       </li>
     </ul>
   </section>
@@ -70,35 +70,31 @@ import Link from "../components/Link.astro"
       or find me on <br />
       GitHub, X (formerly Twitter), or LinkedIn
     </p>
-    <div class="flex space-x-4 mt-8" aria-label="social links">
-      <span aria-label="email">
-        <SocialLink
-          href="mailto:pavanpej@gmail.com"
-          faIcon="fa-solid fa-envelope text-xl"
-          class="text-white"
-        />
-      </span>
-      <span aria-label="GitHub">
-        <SocialLink
-          href="https://github.com/pavanpej"
-          faIcon="fa-brands fa-github text-xl"
-          class="text-white"
-        />
-      </span>
-      <span aria-label="X">
-        <SocialLink
-          href="https://x.com/pavanpej"
-          faIcon="fa-brands fa-square-x-twitter text-xl"
-          class="text-white"
-        />
-      </span>
-      <span aria-label="LinkedIn">
-        <SocialLink
-          href="https://linkedin.com/in/pavanrrao"
-          faIcon="fa-brands fa-linkedin text-xl"
-          class="text-white"
-        />
-      </span>
+    <div class="flex space-x-4 mt-8" role="group" aria-label="social links">
+      <SocialLink
+        href="mailto:pavanpej@gmail.com"
+        faIcon="fa-solid fa-envelope text-xl"
+        class="text-white"
+        ariaLabel="Email"
+      />
+      <SocialLink
+        href="https://github.com/pavanpej"
+        faIcon="fa-brands fa-github text-xl"
+        class="text-white"
+        ariaLabel="GitHub (opens in new tab)"
+      />
+      <SocialLink
+        href="https://x.com/pavanpej"
+        faIcon="fa-brands fa-square-x-twitter text-xl"
+        class="text-white"
+        ariaLabel="X (opens in new tab)"
+      />
+      <SocialLink
+        href="https://linkedin.com/in/pavanrrao"
+        faIcon="fa-brands fa-linkedin text-xl"
+        class="text-white"
+        ariaLabel="LinkedIn (opens in new tab)"
+      />
     </div>
   </section>
   <section class="my-12" id="resume" aria-label="resume section">

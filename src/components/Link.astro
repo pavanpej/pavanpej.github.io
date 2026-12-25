@@ -11,11 +11,7 @@ const {
 } = Astro.props
 
 // Determine if this is an external link
-const isExternal =
-  external ||
-  href.startsWith("http") ||
-  href.startsWith("mailto:") ||
-  href.startsWith("tel:")
+const isExternal = external || href.startsWith("http")
 
 // Base styles
 const baseStyles =
@@ -30,13 +26,6 @@ const combinedStyles = `${baseStyles} ${linkStyles} ${className}`
 // Determine target and rel attributes
 const target = isExternal ? "_blank" : undefined
 const rel = isExternal ? "noopener noreferrer" : undefined
-
-// Generate aria-label for external links
-const generatedAriaLabel =
-  ariaLabel ||
-  (isExternal
-    ? `${Astro.slots.render("default")} (opens in new tab)`
-    : undefined)
 ---
 
 <a
@@ -44,10 +33,11 @@ const generatedAriaLabel =
   class={combinedStyles}
   target={target}
   rel={rel}
-  aria-label={generatedAriaLabel}
+  aria-label={ariaLabel || undefined}
   data-astro-reload={astroReload ? "" : undefined}
 >
   <slot />
   {icon && <i class={`${icon} text-sm`} aria-hidden="true" />}
   {arrow && <i class="fas fa-arrow-right-long text-sm" aria-hidden="true" />}
+  {isExternal && <span class="sr-only"> (opens in new tab)</span>}
 </a>

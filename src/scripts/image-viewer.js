@@ -138,10 +138,32 @@
     }
   }
 
+  function trapFocus(e, modal) {
+    const buttons = Array.from(modal.querySelectorAll("button")).filter(
+      b => !b.classList.contains("pointer-events-none"),
+    )
+    if (!buttons.length) return
+    e.preventDefault()
+    const step = e.shiftKey ? -1 : 1
+    const index = buttons.indexOf(document.activeElement)
+    const next =
+      index === -1 ? 0 : (index + step + buttons.length) % buttons.length
+    buttons[next].focus()
+  }
+
   function handleKeydown(e) {
     const el = getElements()
+    if (
+      (e.key === "Enter" || e.key === " ") &&
+      e.target?.classList?.contains("image-viewer-trigger")
+    ) {
+      e.preventDefault()
+      e.target.click()
+      return
+    }
     if (el.modal && !el.modal.classList.contains("hidden")) {
       if (e.key === "Escape") closeModal()
+      else if (e.key === "Tab") trapFocus(e, el.modal)
       else if (e.key === "ArrowLeft") {
         e.preventDefault()
         showPrevImage()

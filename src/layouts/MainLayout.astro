@@ -14,6 +14,7 @@ const {
   description = "The personal website of Pavan Rao - SDE 2 at Infoblox, MSCS from Northeastern University, full stack software engineer interested in distributed systems, web, and cloud.",
   image = "/favicon.png",
   canonical = Astro.url.href,
+  noindex = false,
 } = Astro.props
 ---
 
@@ -43,7 +44,7 @@ const {
     <meta property="og:site_name" content="Pavan Rao" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:card" content="summary" />
     <meta property="twitter:url" content={canonical} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
@@ -51,7 +52,7 @@ const {
     <meta property="twitter:creator" content="@pavanpej" />
 
     <!-- Additional SEO -->
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex" : "index, follow"} />
     <meta name="theme-color" content="#073b3a" />
 
     <!-- Structured Data -->
@@ -118,7 +119,7 @@ const {
       <div class="bg-minion-yellow h-2.5 mb-24" id="highlight-bar"></div>
       <SiteNav pathname={Astro.url.pathname} />
       {/* get some good horizontal margins */}
-      <div class="mx-6 sm:mx-12 md:mx-32 lg:mx-64 xl:mx-96">
+      <div class="mx-6 sm:mx-12 md:ml-32 md:mr-40 lg:mx-64 xl:mx-96">
         <Header />
         <main>
           <slot />
