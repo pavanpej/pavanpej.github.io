@@ -1,14 +1,16 @@
 ---
-const { href, faIcon, class: className = "" } = Astro.props
+const { href, faIcon, ariaLabel, class: className = "" } = Astro.props
 const commonStyles = "hover:text-minion-yellow transition-all"
+const opensNewTab = href.startsWith("http")
 ---
 
 <a
   href={href}
-  target="_blank"
-  rel="noopener noreferrer"
+  target={opensNewTab ? "_blank" : undefined}
+  rel={opensNewTab ? "noopener noreferrer" : undefined}
+  aria-label={ariaLabel}
   class={`${commonStyles} ${className}`}
 >
   <slot />
-  {faIcon && <i class={faIcon} />}
+  {faIcon && <i class={faIcon} aria-hidden="true" />}
 </a>

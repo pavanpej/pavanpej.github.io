@@ -78,6 +78,15 @@
     "terser": "^5.43.1",
     "vite-bundle-analyzer": "^0.7.0"
   },
+  "overrides": {
+    "@astrojs/astro2tsx": {
+      "@emnapi/runtime": "1.11.3"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
+  },
   "lint-staged": {
     "*.{js,jsx,astro}": [
       "eslint --fix",

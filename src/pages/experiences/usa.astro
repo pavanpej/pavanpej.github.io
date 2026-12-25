@@ -48,7 +48,11 @@ import {
 const visitedPlaces = processTravelData(visitedPlacesData)
 
 // Get statistics
-const visitedStates = getUniqueStates(visitedPlaces)
+// DC is a federal district, not a state, so it is shown separately
+const DC = "District of Columbia"
+const visitedRegions = getUniqueStates(visitedPlaces)
+const visitedStates = visitedRegions.filter(state => state !== DC)
+const visitedDC = visitedRegions.includes(DC)
 const allYears = getUniqueYears(visitedPlaces)
 const nationalParks = countNationalParks(visitedPlaces)
 
@@ -60,7 +64,7 @@ const nationalParks = countNationalParks(visitedPlaces)
   title="Footprint in the USA"
   description="Explore the places I've visited across the United States - from bustling cities to natural wonders."
 >
-  <Subheading title="Footprint in the USA" backLink="/experiences" />
+  <Subheading title="Footprint in the USA" backLink="/experiences/" />
 
   <section class="my-12">
     <p class="max-w-2xl text-lg mb-8">
@@ -102,7 +106,9 @@ const nationalParks = countNationalParks(visitedPlaces)
         >
           {visitedStates.length}
         </span>
-        <span class="text-sm text-gray-400">states</span>
+        <span class="text-sm text-gray-400"
+          >{visitedDC ? "states + DC" : "states"}</span
+        >
       </div>
       <div
         class="bg-rich-black border border-vivid-blue rounded-lg p-4 text-center"

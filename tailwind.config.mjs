@@ -9,7 +9,7 @@ export default {
         "minion-yellow": "#ffe347",
         "rich-black": "#073b3a",
         "vivid-blue": "#44ccff",
-        "copyright-gray": "#888888",
+        "copyright-gray": "#a0a0a0",
         "subtext-gray": "#adadad",
       },
       fontFamily: {

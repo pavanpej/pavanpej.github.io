@@ -9,7 +9,7 @@ export const APP_CONSTANTS = {
     VIVID_BLUE: "var(--color-vivid-blue, #44ccff)",
     COMPLIMENT_VIVID_BLUE: "var(--color-compliment-vivid-blue, #6fa3c7)",
     MINION_YELLOW: "var(--color-minion-yellow, #ffe347)",
-    COPYRIGHT_GRAY: "var(--color-copyright-gray, #888888)",
+    COPYRIGHT_GRAY: "var(--color-copyright-gray, #a0a0a0)",
     SUBTEXT_GRAY: "var(--color-subtext-gray, #adadad)",
   },
 
@@ -18,7 +18,7 @@ export const APP_CONSTANTS = {
   //   RICH_BLACK: "#073b3a",
   //   VIVID_BLUE: "#44ccff",
   //   MINION_YELLOW: "#ffe347",
-  //   COPYRIGHT_GRAY: "#888888",
+  //   COPYRIGHT_GRAY: "#a0a0a0",
   //   SUBTEXT_GRAY: "#adadad",
   // },
 

@@ -29,14 +29,14 @@ const allItems: {
   show: boolean
 }[] = [
   { key: "home", href: "/", label: "home", show: true },
-  { key: "music", href: "/music", label: "my playlist", show: true },
+  { key: "music", href: "/music/", label: "my playlist", show: true },
   {
     key: "experiences",
-    href: "/experiences",
+    href: "/experiences/",
     label: "experiences",
     show: true,
   },
-  { key: "career", href: "/career", label: "career", show: true },
+  { key: "career", href: "/career/", label: "career", show: true },
 ]
 
 const items = allItems.filter(i => i.show)
@@ -70,6 +70,7 @@ const navMuted = "text-subtext-gray hover:text-white"
     id="site-nav-overlay"
     class="site-nav__overlay md:hidden fixed inset-0 z-[60] flex flex-col bg-rich-black bg-pattern-topography opacity-0 pointer-events-none transition-opacity duration-200 ease-out motion-reduce:transition-none"
     aria-hidden="true"
+    inert
   >
     <ul
       class={`flex flex-1 flex-col justify-center items-center gap-1 px-8 pb-16 pt-20 ${typeScaleMobile}`}
@@ -183,9 +184,10 @@ const navMuted = "text-subtext-gray hover:text-white"
     const mq = window.matchMedia("(min-width: 768px)")
 
     function setOpen(open) {
-      if (mq.matches) return
+      if (open && mq.matches) return
       overlay.classList.toggle("opacity-0", !open)
       overlay.classList.toggle("pointer-events-none", !open)
+      overlay.inert = !open
       overlay.setAttribute("aria-hidden", open ? "false" : "true")
       toggle.setAttribute("aria-expanded", open ? "true" : "false")
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu")

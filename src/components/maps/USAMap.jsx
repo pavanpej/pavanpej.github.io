@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useMemo, useState } from "react"
 import {
   APP_CONSTANTS,
   MAP_CONFIG,
@@ -68,8 +68,6 @@ const ErrorState = ({ error }) => (
  */
 const USAMap = ({ places }) => {
   const [selectedPlace, setSelectedPlace] = useState(null)
-  const [visibleMarkers, setVisibleMarkers] = useState(places)
-  const mapRef = useRef(null)
   const { isClient, mapComponents, error } = useMapLoader()
 
   // Memoize expensive calculations to prevent unnecessary recalculations
@@ -137,42 +135,6 @@ const USAMap = ({ places }) => {
     }
   }, [mapComponents?.L])
 
-  // Helper to filter visible markers based on map bounds
-  const filterVisibleMarkers = useCallback((map, allPlaces) => {
-    if (!map) return allPlaces
-    const bounds = map.getBounds()
-    return allPlaces.filter(place => {
-      const [lat, lng] = place.coordinates
-      return bounds.contains([lat, lng])
-    })
-  }, [])
-
-  // Update visible markers on map move/zoom
-  useEffect(() => {
-    if (!mapRef.current) return
-    const map = mapRef.current
-    const updateMarkers = () => {
-      setVisibleMarkers(filterVisibleMarkers(map, places))
-    }
-    map.on("moveend", updateMarkers)
-    map.on("zoomend", updateMarkers)
-    // Initial update
-    updateMarkers()
-    return () => {
-      map.off("moveend", updateMarkers)
-      map.off("zoomend", updateMarkers)
-    }
-  }, [places, filterVisibleMarkers, mapComponents])
-
-  // Cleanup logic for map instance (if needed)
-  useEffect(() => {
-    return () => {
-      if (mapRef.current && mapRef.current.remove) {
-        mapRef.current.remove()
-      }
-    }
-  }, [])
-
   // Don't render anything on server-side
   if (!isClient) {
     return <LoadingState />
@@ -224,21 +186,17 @@ const USAMap = ({ places }) => {
       </noscript>
 
       <MapContainer
-        center={MAP_CONFIG.center}
-        zoom={MAP_CONFIG.zoom.default}
         style={{ height: "100%", width: "100%" }}
-        bounds={usaBounds || undefined}
+        bounds={usaBounds}
         className="z-0"
+        zoomSnap={MAP_CONFIG.zoom.snap}
         minZoom={MAP_CONFIG.zoom.min}
         maxZoom={MAP_CONFIG.zoom.max}
-        maxBounds={usaBounds || undefined}
+        maxBounds={usaBounds}
         maxBoundsViscosity={1.0}
         aria-label="Interactive map of visited places in the United States"
         role="application"
         tabIndex={0}
-        whenCreated={mapInstance => {
-          mapRef.current = mapInstance
-        }}
       >
         {/* Base map tiles */}
         <TileLayer
@@ -247,8 +205,10 @@ const USAMap = ({ places }) => {
         />
 
         {/* Marker rendering */}
-        {visibleMarkers.map(place => {
+        {places.map(place => {
           const isSelected = selectedPlace?.id === place.id
+          const toggleSelected = () =>
+            setSelectedPlace(isSelected ? null : place)
           const icon = isSelected ? markerIcons.selected : markerIcons.default
           return (
             <Marker
@@ -256,13 +216,12 @@ const USAMap = ({ places }) => {
               position={place.coordinates}
               icon={icon}
               eventHandlers={{
-                click: () => {
-                  setSelectedPlace(
-                    selectedPlace?.id === place.id ? null : place,
-                  )
+                click: toggleSelected,
+                keypress: e => {
+                  if (e.originalEvent.key === "Enter") toggleSelected()
                 },
               }}
-              aria-label={`${place.name}, ${place.state} - Click to view details`}
+              title={`${place.name}, ${place.state}`}
             />
           )
         })}

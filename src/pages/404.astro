@@ -2,13 +2,12 @@
 import MainLayout from "../layouts/MainLayout.astro"
 import Subheading from "../components/Subheading.astro"
 import Link from "../components/Link.astro"
-
-const currentUrl = Astro.url.pathname
 ---
 
 <MainLayout
   title="404: Page Not Found"
   description="The page you're looking for doesn't exist. Let me help you find what you're looking for."
+  noindex
 >
   <Subheading title="404: Page Not Found" />
 
@@ -16,9 +15,9 @@ const currentUrl = Astro.url.pathname
     <div class="max-w-md">
       <p class="text-lg mb-6">
         Oops! The page <code
-          class="bg-rich-black px-2 py-1 rounded text-minion-yellow"
-          >{currentUrl}</code
-        > doesn't exist.
+          id="missing-path"
+          class="bg-rich-black px-2 py-1 rounded text-minion-yellow break-all"
+          hidden></code> doesn't exist.
       </p>
 
       <p class="mb-8">
@@ -30,10 +29,10 @@ const currentUrl = Astro.url.pathname
           <Link href="/" arrow> Home </Link>
         </li>
         <li>
-          <Link href="/experiences" arrow> Experiences </Link>
+          <Link href="/experiences/" arrow> Experiences </Link>
         </li>
         <li>
-          <Link href="/music" arrow> My Playlist </Link>
+          <Link href="/music/" arrow> My Playlist </Link>
         </li>
         <li>
           <Link href="/Pavan-Ramachandra-Rao-Resume.pdf" arrow> Resume </Link>
@@ -47,3 +46,13 @@ const currentUrl = Astro.url.pathname
     </div>
   </section>
 </MainLayout>
+
+<script>
+  // GitHub Pages serves one static 404 page, so the path is only known here.
+  document.addEventListener("astro:page-load", () => {
+    const el = document.getElementById("missing-path")
+    if (!el) return
+    el.textContent = window.location.pathname
+    el.hidden = false
+  })
+</script>
